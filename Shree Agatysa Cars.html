@@ -1,0 +1,356 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shree Agatysa Cars</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky top bar, hero with booking panel, fleet grid beside a sticky price summary, then info bands. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#0F1B2D; --muted:#4A5A6E; --line:#D5DDE6;
+  --brand:#12315A; --brand-ink:#FFFFFF; --cta:#F5A300; --cta-ink:#1A1300; --ok:#0B7A4B; --focus:#1F6FEB;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1220; --surface:#131D30; --ink:#EAF0F7; --muted:#9FB0C4; --line:#26344D;
+  --brand:#0A1D38; --brand-ink:#FFFFFF; --cta:#F5A300; --cta-ink:#1A1300; --ok:#4CCB93; --focus:#6AA6FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1220; --surface:#131D30; --ink:#EAF0F7; --muted:#9FB0C4; --line:#26344D;
+  --brand:#0A1D38; --brand-ink:#FFFFFF; --cta:#F5A300; --cta-ink:#1A1300; --ok:#4CCB93; --focus:#6AA6FF; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1;letter-spacing:-0.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:6px;
+  background:var(--cta);color:var(--cta-ink);font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:block;width:28px;height:28px;border-radius:50%;background:var(--cta);box-shadow:inset 0 0 0 7px var(--brand)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+.nav a{padding:10px 0;text-decoration:none;color:var(--muted);font-weight:500}
+.nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{background:var(--brand);color:var(--brand-ink);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:56px 72px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.hero-copy{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px;padding-top:12px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FFD27A}
+.hero h1{font-size:clamp(34px,5.4vw,60px)}
+.hero-copy p{font-size:18px;color:#D3DEEC;max-width:520px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:8px;font-size:15px;color:#D3DEEC}
+.facts b{color:#fff}
+
+/* booking panel */
+.panel{flex:1 1 400px;min-width:0;max-width:520px;background:var(--surface);color:var(--ink);border-radius:10px;padding:24px;
+  display:flex;flex-direction:column;gap:18px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:8px;padding:4px;gap:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 8px;border-radius:5px;cursor:pointer;text-align:center;font-weight:600}
+.seg label small{font-weight:400;color:var(--muted);font-size:12px}
+.seg input:checked+label{background:var(--brand);color:var(--brand-ink)}
+.seg input:checked+label small{color:#C4D2E4}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:13px;font-weight:600;color:var(--muted)}
+.fld input,.fld select{width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.note{font-size:13px;color:var(--muted)}
+.err{color:#C0392B;font-size:14px;font-weight:500}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#FF8A7A}}
+
+/* fleet + summary */
+.main{display:flex;flex-wrap:wrap;gap:32px;padding-block:64px;align-items:flex-start}
+.fleet{flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.fleet-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+.fleet-head h2{font-size:34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.car{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.car[data-sel="true"]{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.art{height:96px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.art svg{width:150px;height:auto}
+.car h3{font-size:20px}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:6px}
+.price b{font-family:var(--display);font-size:26px}
+.price span{color:var(--muted);font-size:14px}
+.car .btn{min-height:44px}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.empty{padding:32px;border:1.5px dashed var(--line);border-radius:10px;color:var(--muted)}
+
+.summary{flex:1 1 320px;min-width:0;max-width:420px;position:sticky;top:12px;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.summary h2{font-size:24px}
+.rows{display:flex;flex-direction:column;gap:8px;margin:0}
+.rows div{display:flex;justify-content:space-between;gap:16px;font-size:15px}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--line);padding-top:14px}
+.total b{font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
+.done{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:8px;border:1.5px solid var(--ok);background:var(--bg)}
+.done b{color:var(--ok)}
+
+/* info bands */
+.band{padding-block:72px;border-top:1px solid var(--line)}
+.band h2{font-size:34px;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:8px}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-family:var(--display);font-weight:700}
+.steps h3{font-size:20px}
+.steps p{color:var(--muted)}
+.two{display:flex;flex-wrap:wrap;gap:32px}
+.two>div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--surface);border:1.5px solid var(--line);border-radius:10px}
+.two h3{font-size:24px}
+.two ul{margin:0;padding-left:20px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+footer{padding-block:32px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (prefers-reduced-motion:no-preference){.car,.btn,.chip{transition:box-shadow .15s,filter .15s,border-color .15s}}
+@media (max-width:520px){.fields{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>Shree Agatysa Cars</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#fleet">Cars</a><a href="#how">How it works</a><a href="#drivers">Drivers</a>
+    </nav>
+  </header>
+</div>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Car rental and chauffeur booking</div>
+      <h1>Drive yourself, or let a verified driver take you.</h1>
+      <p>Book a car for a day, a weekend or an outstation trip. Choose self-drive or add a professional driver, see the full price before you pay, and change dates for free up to 24 hours before pickup.</p>
+      <div class="facts"><span><b>Self-drive</b> from ₹1,400/day</span><span><b>With driver</b> from ₹2,200/day</span><span><b>No hidden fees</b></span></div>
+    </div>
+
+    <form class="panel" id="search" novalidate aria-label="Search cars">
+      <div class="seg" role="radiogroup" aria-label="Booking type">
+        <input type="radio" name="mode" id="m-self" value="self" checked>
+        <label for="m-self">Self-drive<small>You drive</small></label>
+        <input type="radio" name="mode" id="m-driver" value="driver">
+        <label for="m-driver">With driver<small>Chauffeur included</small></label>
+      </div>
+      <div class="fields">
+        <div class="fld full"><label for="city">Pickup city</label>
+          <select id="city"><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Hyderabad</option><option>Pune</option><option>Chennai</option><option>Jaipur</option><option>Nagpur</option></select></div>
+        <div class="fld"><label for="from">Pickup date</label><input type="date" id="from"></div>
+        <div class="fld"><label for="to">Return date</label><input type="date" id="to"></div>
+        <div class="fld full"><label for="time">Pickup time</label>
+          <select id="time"><option>06:00</option><option>08:00</option><option selected>10:00</option><option>12:00</option><option>16:00</option><option>20:00</option></select></div>
+      </div>
+      <div class="err" id="dateErr" role="alert" hidden></div>
+      <a class="btn" href="#fleet" id="go">Show available cars</a>
+      <p class="note" id="modeNote">Self-drive needs a valid driving licence and a refundable security deposit.</p>
+    </form>
+  </div>
+</section>
+
+<div class="wrap">
+  <main class="main" id="fleet">
+    <section class="fleet" aria-labelledby="fh">
+      <div class="fleet-head">
+        <h2 id="fh">Available cars</h2>
+        <div class="note" id="count" aria-live="polite"></div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by car type"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <aside class="summary" aria-labelledby="sh">
+      <h2 id="sh">Your booking</h2>
+      <dl class="rows" id="rows"></dl>
+      <div class="total"><span>Total</span><b id="total">₹0</b></div>
+      <p class="note" id="sumNote">Pick a car to see the price.</p>
+      <form id="confirm" novalidate>
+        <div class="fields">
+          <div class="fld full"><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+          <div class="fld full"><label for="phone">Mobile number</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit number"></div>
+        </div>
+        <div class="err" id="formErr" role="alert" hidden style="margin-top:10px"></div>
+        <button class="btn" id="book" type="submit" style="width:100%;margin-top:14px" disabled>Confirm booking</button>
+      </form>
+      <div class="done" id="done" hidden aria-live="polite"></div>
+    </aside>
+  </main>
+</div>
+
+<div class="wrap">
+  <section class="band" id="how">
+    <h2>Booked in four steps</h2>
+    <ol class="steps">
+      <li><h3>Search</h3><p>Choose self-drive or with driver, your city and your dates.</p></li>
+      <li><h3>Pick a car</h3><p>Compare seats, fuel and daily kilometre limits side by side.</p></li>
+      <li><h3>Confirm</h3><p>Check the total with GST included, then enter your name and mobile number.</p></li>
+      <li><h3>Pick up</h3><p>Show your licence and ID at pickup, or meet your driver at your door.</p></li>
+    </ol>
+  </section>
+
+  <section class="band" id="drivers">
+    <h2>Two ways to travel</h2>
+    <div class="two">
+      <div><h3>Self-drive</h3>
+        <ul><li>Valid licence held for at least 1 year</li><li>Aadhaar or passport as ID</li><li>Refundable deposit, returned within 3 days of return</li><li>Fuel is paid by you; each car has a daily km limit</li></ul></div>
+      <div><h3>With driver</h3>
+        <ul><li>Background-checked, experienced drivers</li><li>Driver fee ₹800 per day, added to the total</li><li>Tolls, parking and state taxes are paid on actual use</li><li>Night halt allowance applies on outstation trips</li></ul></div>
+    </div>
+  </section>
+
+  <footer><span>© Shree Agatysa Cars</span><span>Prices shown are sample rates for design review.</span></footer>
+</div>
+
+<script>
+(function(){
+  var CARS=[
+    {id:'swift',name:'Maruti Swift',type:'Hatchback',seats:5,fuel:'Petrol',trans:'Manual',rate:1400,km:250,dep:5000,self:true},
+    {id:'i20',name:'Hyundai i20',type:'Hatchback',seats:5,fuel:'Petrol',trans:'Automatic',rate:1700,km:250,dep:6000,self:true},
+    {id:'city',name:'Honda City',type:'Sedan',seats:5,fuel:'Petrol',trans:'Automatic',rate:2300,km:300,dep:8000,self:true},
+    {id:'dzire',name:'Maruti Dzire',type:'Sedan',seats:5,fuel:'CNG',trans:'Manual',rate:1600,km:300,dep:6000,self:true},
+    {id:'creta',name:'Hyundai Creta',type:'SUV',seats:5,fuel:'Diesel',trans:'Automatic',rate:3000,km:300,dep:10000,self:true},
+    {id:'innova',name:'Toyota Innova Crysta',type:'SUV',seats:7,fuel:'Diesel',trans:'Manual',rate:3800,km:300,dep:12000,self:false},
+    {id:'tempo',name:'Tempo Traveller',type:'Van',seats:12,fuel:'Diesel',trans:'Manual',rate:5200,km:300,dep:0,self:false}
+  ];
+  var DRIVER_FEE=800, GST=0.05;
+  var $=function(id){return document.getElementById(id)};
+  var state={mode:'self',type:'All',sel:null};
+  var fmt=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
+
+  function iso(d){var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day}
+  function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  var today=new Date(); today.setHours(0,0,0,0);
+  var t1=new Date(today); t1.setDate(t1.getDate()+1);
+  var t3=new Date(today); t3.setDate(t3.getDate()+3);
+  $('from').min=iso(today); $('from').value=iso(t1); $('to').value=iso(t3); $('to').min=iso(t1);
+
+  function days(){
+    var f=$('from').value,t=$('to').value;
+    if(!f||!t) return 0;
+    var n=Math.round((parse(t)-parse(f))/86400000)+1;
+    return n>0?n:0;
+  }
+  function art(type){
+    var body={Hatchback:'M14 52 L24 34 Q28 28 36 28 L72 28 Q82 28 88 36 L98 44 L112 46 Q118 47 118 54 L118 58 L14 58 Z',
+      Sedan:'M8 54 L22 36 Q26 30 34 30 L68 30 Q78 30 84 38 L96 44 L120 47 Q126 48 126 55 L126 58 L8 58 Z',
+      SUV:'M10 58 L10 40 Q10 32 18 32 L30 32 L40 20 Q43 17 48 17 L96 17 Q102 17 105 22 L112 32 L122 36 Q128 38 128 46 L128 58 Z',
+      Van:'M6 58 L6 22 Q6 16 12 16 L96 16 Q104 16 108 24 L124 40 Q128 44 128 50 L128 58 Z'}[type];
+    return '<svg viewBox="0 0 134 70" aria-hidden="true"><path d="'+body+'" fill="var(--brand)"/>'
+      +'<circle cx="34" cy="58" r="9" fill="var(--ink)"/><circle cx="34" cy="58" r="3.5" fill="var(--surface)"/>'
+      +'<circle cx="102" cy="58" r="9" fill="var(--ink)"/><circle cx="102" cy="58" r="3.5" fill="var(--surface)"/></svg>';
+  }
+  function visible(){
+    return CARS.filter(function(c){
+      if(state.mode==='self' && !c.self) return false;
+      return state.type==='All' || c.type===state.type;
+    });
+  }
+  function renderChips(){
+    var types=['All'];
+    CARS.forEach(function(c){ if((state.mode==='driver'||c.self) && types.indexOf(c.type)<0) types.push(c.type); });
+    if(types.indexOf(state.type)<0) state.type='All';
+    $('chips').innerHTML=types.map(function(t){
+      return '<button type="button" class="chip" data-t="'+t+'" aria-pressed="'+(t===state.type)+'">'+t+'</button>';
+    }).join('');
+  }
+  function renderGrid(){
+    var list=visible(), n=days();
+    if(state.sel && !list.some(function(c){return c.id===state.sel})) state.sel=null;
+    $('count').textContent=list.length+(list.length===1?' car':' cars')+' · '+n+(n===1?' day':' days');
+    if(!list.length){ $('grid').innerHTML='<div class="empty">No cars match these filters. Try another type.</div>'; return; }
+    $('grid').innerHTML=list.map(function(c){
+      var day=c.rate+(state.mode==='driver'?DRIVER_FEE:0), sel=c.id===state.sel;
+      return '<article class="car" data-sel="'+sel+'"><div class="art">'+art(c.type)+'</div>'
+        +'<div><h3>'+c.name+'</h3><div class="specs"><span>'+c.seats+' seats</span><span>'+c.fuel+'</span><span>'+c.trans+'</span><span>'+c.km+' km/day</span></div></div>'
+        +(state.mode==='driver'?'<span class="tag">Driver included</span>':'<span class="tag">Deposit '+fmt(c.dep)+'</span>')
+        +'<div class="price"><b>'+fmt(day)+'</b><span>per day</span></div>'
+        +'<button type="button" class="btn'+(sel?' ghost':'')+'" data-id="'+c.id+'" aria-pressed="'+sel+'">'+(sel?'Selected':'Select this car')+'</button></article>';
+    }).join('');
+  }
+  function renderSummary(){
+    var c=CARS.filter(function(x){return x.id===state.sel})[0], n=days();
+    var rows=$('rows'), book=$('book');
+    $('done').hidden=true; $('confirm').hidden=false;
+    if(!c||!n){
+      rows.innerHTML='<div><dt>Type</dt><dd>'+(state.mode==='self'?'Self-drive':'With driver')+'</dd></div>'
+        +'<div><dt>City</dt><dd>'+$('city').value+'</dd></div>';
+      $('total').textContent='₹0'; book.disabled=true;
+      $('sumNote').textContent=n?'Pick a car to see the price.':'Choose a return date on or after pickup.';
+      return;
+    }
+    var base=c.rate*n, drv=state.mode==='driver'?DRIVER_FEE*n:0, tax=(base+drv)*GST, total=base+drv+tax;
+    var r='<div><dt>Car</dt><dd>'+c.name+'</dd></div>'
+      +'<div><dt>Type</dt><dd>'+(state.mode==='self'?'Self-drive':'With driver')+'</dd></div>'
+      +'<div><dt>Pickup</dt><dd>'+$('city').value+', '+$('from').value+' '+$('time').value+'</dd></div>'
+      +'<div><dt>Return</dt><dd>'+$('to').value+'</dd></div>'
+      +'<div><dt>Car hire ('+n+(n===1?' day':' days')+')</dt><dd>'+fmt(base)+'</dd></div>';
+    if(drv) r+='<div><dt>Driver fee</dt><dd>'+fmt(drv)+'</dd></div>';
+    r+='<div><dt>GST 5%</dt><dd>'+fmt(tax)+'</dd></div>';
+    if(state.mode==='self') r+='<div><dt>Refundable deposit</dt><dd>'+fmt(c.dep)+'</dd></div>';
+    rows.innerHTML=r; $('total').textContent=fmt(total); book.disabled=false;
+    $('sumNote').textContent=state.mode==='self'?'Fuel, tolls and fines are extra. Deposit is paid at pickup.':'Tolls, parking and night halt are paid on actual use.';
+  }
+  function validateDates(){
+    var f=$('from').value,t=$('to').value,e=$('dateErr');
+    $('to').min=f||iso(t1);
+    if(f&&t&&parse(t)<parse(f)){ e.textContent='Return date must be on or after the pickup date.'; e.hidden=false; return false; }
+    if(f&&parse(f)<today){ e.textContent='Pickup date cannot be in the past.'; e.hidden=false; return false; }
+    e.hidden=true; return true;
+  }
+  function refresh(){ validateDates(); renderChips(); renderGrid(); renderSummary(); }
+
+  document.querySelectorAll('input[name="mode"]').forEach(function(r){
+    r.addEventListener('change',function(){
+      state.mode=r.value;
+      $('modeNote').textContent=state.mode==='self'
+        ?'Self-drive needs a valid driving licence and a refundable security deposit.'
+        :'A background-checked driver is included. Driver fee is ₹800 per day.';
+      refresh();
+    });
+  });
+  ['city','from','to','time'].forEach(function(id){ $(id).addEventListener('change',refresh); });
+  $('chips').addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b) return;
+    state.type=b.getAttribute('data-t'); renderChips(); renderGrid(); renderSummary();
+  });
+  $('grid').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-id]'); if(!b) return;
+    state.sel=(state.sel===b.getAttribute('data-id'))?null:b.getAttribute('data-id');
+    renderGrid(); renderSummary();
+  });
+  $('go').addEventListener('click',function(e){
+    if(!validateDates()){ e.preventDefault(); }
+  });
+  $('confirm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('name').value.trim(), ph=$('phone').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+    var err=$('formErr');
+    if(name.length<2){ err.textContent='Enter your full name.'; err.hidden=false; $('name').focus(); return; }
+    if(!/^[6-9]\d{9}$/.test(ph)){ err.textContent='Enter a valid 10-digit Indian mobile number.'; err.hidden=false; $('phone').focus(); return; }
+    err.hidden=true;
+    var c=CARS.filter(function(x){return x.id===state.sel})[0];
+    var ref='SA'+Math.floor(100000+Math.random()*900000);
+    $('confirm').hidden=true;
+    var d=$('done'); d.hidden=false;
+    d.innerHTML='<b>Booking request ready, '+name.split(' ')[0]+'.</b>'
+      +'<span>'+c.name+' · '+$('city').value+' · '+$('from').value+' to '+$('to').value+'</span>'
+      +'<span>Reference '+ref+'. This page is a prototype, so nothing has been sent or charged yet.</span>'
+      +'<button type="button" class="btn ghost" id="again">Start a new search</button>';
+    $('again').addEventListener('click',function(){ state.sel=null; refresh(); $('top').scrollIntoView(); });
+  });
+  refresh();
+})();
+</script>
+
+</body></html>
